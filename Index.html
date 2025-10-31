@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MGNREGA Maharashtra Districts Dashboard (Dec 2024)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1 id="title">MGNREGA Maharashtra Districts Dashboard</h1>
+    <div id="description"></div>
+    <label id="languageLabel" for="language">तुमची भाषा निवडा:</label>
+    <select id="language" onchange="renderDistricts();switchLanguage()">
+      <option value="en">English</option>
+      <option value="mr" selected>मराठी (Marathi)</option>
+      <option value="hi">हिंदी (Hindi)</option>
+    </select>
+    <br><br>
+    <label id="districtLabel" for="district">तुमचा जिल्हा निवडा:</label>
+    <select id="district"></select>
+    <button onclick="showData()" id="showBtn">डेटा दाखवा</button>
+    <button onclick="showHelp()" id="helpBtn">मदत / Help / सहायता</button>
+    
+    <!-- Audio label and button -->
+    <span id="audioLabel"><b>ऐका:</b></span>
+    <button onclick="playHelpAudio()" title="सूचना ऐका">
+      <img src="speaker.png.png" alt="Play help audio" style="width:28px; height:28px; vertical-align:middle;">
+    </button>
+
+    <!-- Audio tags for three languages -->
+    <audio id="audioHelpMr" src="AUDIO/marathi-help.mp3.mp3"></audio>
+    <audio id="audioHelpHi" src="AUDIO/hindi-help.mp3.mp3"></audio>
+    <audio id="audioHelpEn" src="AUDIO/english-help.mp3.mp3"></audio>
+
+    <div id="result"></div>
+    <div id="help" style="display:none; margin-top:12px;"></div>
+    <script>
+      window.onload = () => {
+        document.getElementById("language").value = "mr"; 
+        switchLanguage();
+        renderDistricts();
+      };
+    </script>
+    <script src="script.js"></script>
+  </div>
+</body>
+</html>
+
